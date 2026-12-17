@@ -126,15 +126,15 @@ export async function camera(active, notify) {
     const {
       FilesetResolver,
       FaceLandmarker
-    } = await import("./vision/vision_bundle.mjs")
+    } = await import("./vision_bundle.mjs")
 
     const files = await FilesetResolver.forVisionTasks(
-      "./vision/wasm"
+      new URL(".", location.href).href.replace(/\/$/, "")
     )
 
     model = await FaceLandmarker.createFromOptions(files, {
       baseOptions: {
-        modelAssetPath: "./vision/face.task",
+        modelAssetPath: "./face.task",
         delegate: "CPU"
       },
       runningMode: "VIDEO",
