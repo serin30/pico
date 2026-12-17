@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PICO Mini</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <span class="identity">&gt;_ pico@local</span>
+
+    <span id="connectionState" class="connection">
+      <i></i>
+      <span id="connectionLabel">USB 연결 대기</span>
+    </span>
+
+    <time id="systemTime" class="system-time"></time>
+
+    <div class="top-actions">
+      <button id="sound" class="text-button" aria-pressed="false">
+        소리 꺼짐
+      </button>
+
+      <button id="settings" class="text-button" aria-controls="settingsPanel" aria-expanded="false">
+        설정
+      </button>
+
+      <button id="usb" class="text-button">
+        [ USB 연결 ]
+      </button>
+    </div>
+
+    <div id="settingsPanel" class="settings-panel" hidden>
+      <label>
+        <input id="reduceMotion" type="checkbox">
+        움직임 줄이기
+      </label>
+      <span>스페이스바 · 시작 / 일시정지</span>
+      <span>↑ ↓ · 명령어 기록</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="workspace">
+
+      <section id="companion" class="companion" aria-label="피코">
+        <div class="section-title">
+          <span>PICO</span>
+          <span id="companionState">대기 중</span>
+        </div>
+
+        <div class="creature-stage">
+          <pre id="companion-art" role="img" aria-label="공룡 피코"></pre>
+        </div>
+      </section>
+
+      <section class="focus-panel" aria-label="타이머">
+
+        <div class="section-title">
+          <span>타이머</span>
+          <span id="mode">준비 완료</span>
+        </div>
+
+        <div class="timer-readout">
+          <output id="clock" aria-label="남은 시간" aria-live="off">
+            25:00
+          </output>
+          <span class="timer-cursor" aria-hidden="true">█</span>
+        </div>
+
+        <div class="progress-row">
+          <span>진행률</span>
+          <span id="progressText" aria-hidden="true"></span>
+          <progress id="bar" max="1" value="0" aria-label="진행률"></progress>
+        </div>
+
+        <div class="presets">
+          <button class="preset" data-time="25">[25분]</button>
+          <button class="preset" data-time="50">[50분]</button>
+          <button class="preset" data-time="5">[휴식 5분]</button>
+          <button class="preset" data-time=".5">[데모 30초]</button>
+        </div>
+
+        <label for="topic" class="field-label">과목</label>
+
+        <div class="subject-line">
+          &gt;
+          <input id="topic" maxlength="48" placeholder="수학" autocomplete="off">
+        </div>
+
+        <div class="timer-actions">
+          <button id="start">[ 시작 ]</button>
+          <button id="finish" disabled>[ 종료 ]</button>
+          <button id="test">[ 알림 테스트 ]</button>
+        </div>
+
+        <div class="camera-row">
+          <button id="cam">[ 카메라 켜기 ]</button>
+          <span id="status">
+            꺼짐 · 영상은 이 기기에서만 처리됩니다
+          </span>
+        </div>
+
+        <div id="camView" class="cam-view" hidden>
+          <div class="cam-stage">
+            <video muted playsinline></video>
+            <canvas id="overlay"></canvas>
+            <div class="scan-line" aria-hidden="true"></div>
+          </div>
+          <div class="cam-badge" id="camBadge">얼굴 찾는 중…</div>
+        </div>
+
+      </section>
+    </div>
+
+    <form id="commandForm" class="terminal">
+      <label class="command-prompt" for="command">
+        pico@local:~$
+      </label>
+
+      <input id="command" aria-label="명령어" placeholder="도움말" autocomplete="off" spellcheck="false">
+    </form>
+
+    <section class="event-panel" aria-label="활동 기록">
+      <div class="event-heading">
+        활동 기록
+        <span id="eventCount">0건</span>
+        <button id="clearLog" class="text-button">[ 지우기 ]</button>
+      </div>
+
+      <ol id="eventLog"></ol>
+    </section>
+
+    <details class="study-history">
+      <summary>
+        공부 기록
+        <span id="total"></span>
+      </summary>
+
+      <button id="export" class="text-button">
+        [ CSV로 저장 ]
+      </button>
+
+      <div id="log"></div>
+    </details>
+
+    <footer>
+      <span id="notice" role="status"></span>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+
+</html>
